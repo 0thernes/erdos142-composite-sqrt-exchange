@@ -1,0 +1,17 @@
+'CompositeExchange.modAvoidSet_card' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.prime_modAvoidSet_kAPFree' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.composite_modAvoidSet_has_kAP' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.prime_iff_modAvoidSet_kAPFree' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.odd_2k_sub_1_lower' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.odd_2k_sub_1_upper_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompositeExchange.even_2k_sub_1_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompositeExchange.composite_k4_N15_beats_plateau' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.composite_witnesses_k6_k8' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.composite_witnesses_k9_k10' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.stats_baseline_n8' does not depend on any axioms
+'CompositeExchange.stats_record_swap_n9' does not depend on any axioms
+'CompositeExchange.stats_record_n12' does not depend on any axioms
+'CompositeExchange.record_beats_baseline' does not depend on any axioms
+'CompositeExchange.stride29_no_cross_block_3AP' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.stride29_3APFree_iff_slices' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.exponential_amplification_all_d' depends on axioms: [propext, Quot.sound]

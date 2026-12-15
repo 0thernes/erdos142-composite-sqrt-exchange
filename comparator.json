@@ -1,0 +1,21 @@
+{
+  "schema_version": "palomar-comparator-0.4",
+  "package": "CompositeExchange",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "challenge": "lean/Challenge.lean",
+  "solution": "lean/Solution.lean",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbid_sorry": true,
+  "forbid_native_decide": true,
+  "forbid_custom_axioms": true,
+  "targets": [
+    "CompositeExchangeChallenge.challenge_prime_iff_modAvoidSet_kAPFree",
+    "CompositeExchangeChallenge.challenge_even_2k_sub_1_exact",
+    "CompositeExchangeChallenge.challenge_record_n12_stats",
+    "CompositeExchangeChallenge.challenge_stride29_3APFree_iff_slices"
+  ]
+}

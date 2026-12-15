@@ -1,0 +1,28 @@
+=== MULTI-KERNEL VERIFICATION RECEIPT: CompositeExchange ===
+Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\06_composite_sqrt_fracture_and_exchange
+Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+[PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (0.92s)
+'CompositeExchange.modAvoidSet_card' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.prime_modAvoidSet_kAPFree' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.composite_modAvoidSet_has_kAP' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.prime_iff_modAvoidSet_kAPFree' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.odd_2k_sub_1_lower' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.odd_2k_sub_1_upper_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompositeExchange.even_2k_sub_1_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompositeExchange.composite_k4_N15_beats_plateau' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.composite_witnesses_k6_k8' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.composite_witnesses_k9_k10' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.stats_baseline_n8' does not depend on any axioms
+'CompositeExchange.stats_record_swap_n9' does not depend on any axioms
+'CompositeExchange.stats_record_n12' does not depend on any axioms
+'CompositeExchange.record_beats_baseline' does not depend on any axioms
+'CompositeExchange.stride29_no_cross_block_3AP' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.stride29_3APFree_iff_slices' depends on axioms: [propext, Quot.sound]
+'CompositeExchange.exponential_amplification_all_d' depends on axioms: [propext, Quot.sound]
+[PASS] Palomar lean/Solution.lean (-DwarningAsError=true): exit=0 (0.93s)
+[PASS] leanchecker --fresh CompositeExchange: exit=0 (59.21s)
+[PASS] leanexport (10,170,858 B in 1.22s) -> nanoda_bin 0.4.19 (Rust kernel, permitted=['propext', 'Classical.choice', 'Quot.sound']): exit=0 (11.90s)
+       nanoda output: Checked 2226 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+[PASS] Live negative tamper test: REJECTED as expected (exit=1, 0.82s): _tamper_audit_tmp.lean:3:2: error: Tactic `decide` proved that the proposition

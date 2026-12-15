@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this formalization or preprint, please cite it as below."
+type: software
+title: "The Composite sqrt(N) Threshold Fracture, Universal N = 2k - 1 Parity Splitting, and 9.7x Exponential Anti-Monotone Exchange Amplification for k-AP-Free Sets"
+version: "1.0.0"
+date-released: "2026-12-15"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    email: "0_0@0thernes.art"
+license: "Apache-2.0"
+repository-code: "https://github.com/0thernes/erdos142-composite-sqrt-exchange"
+keywords:
+  - "Erdos Problem 142"
+  - "Lean 4"
+  - "formal verification"
+  - "additive combinatorics"

@@ -1,0 +1,316 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\def\UrlBreaks{\do\_\do\.\do\/}
+\newcommand{\id}[1]{\nolinkurl{#1}}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title[Composite $\sqrt{N}$ Threshold Fracture and $9.7\times$ Anti-Monotone Exchange Amplification]{%
+The Composite $\sqrt{N}$ Threshold Fracture, Universal $N = 2k - 1$ Parity Splitting,\\
+and $9.7\times$ Exponential Anti-Monotone Exchange Amplification for $k$-AP-Free Sets}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 11B25; Secondary 05D10, 11A41, 68V20}
+\keywords{Erd\H{o}s Problem \#142, $k$-term arithmetic progressions, primality dichotomy, parity fracture, anti-monotone exchange, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We resolve Anomalies~\#04 and~\#24 of the High-Strangeness Frontier of Erd\H{o}s Problem~\#142 in
+a standalone, zero-Mathlib Lean~4.35.0 formalization (\texttt{CompositeExchange}), establishing
+two exact arithmetic dichotomies for $r_k(N)$ and a new exponential anti-monotone exchange record
+for $3$-AP-free subset counts $I_3(X)$:
+\begin{enumerate}
+  \item \textbf{Exact Primality Dichotomy at the $\sqrt{N}$ Threshold (Theorem~\ref{thm:prime}):}
+  For \emph{every} integer $k \ge 2$, the canonical modular avoidance set
+  $S_k := \{ x \in [1, k(k-1)] : k \nmid x \}$ of exact cardinality $(k-1)^2$ is $k$-AP-free
+  if and only if $k$ is prime (\texttt{prime\_iff\_modAvoidSet\_kAPFree}). For composite $k$,
+  factoring $k = a \cdot b$ ($1 < a, b < k$) produces an explicit $k$-AP inside $S_k$, fracturing
+  the prime plateau $r_p(p^2 - p + \{2, 3\}) = (p-1)^2$ both \emph{upward} at $k = 4$
+  ($r_4(15) = 10 > 9 = (4-1)^2$) and \emph{downward} at $k \in \{6, 8, 9, 10\}$
+  ($r_6(32)=24$, $r_8(58)=47$, $r_9(74)=61$, $r_{10}(92)=77$; all $14$ exact values at
+  $k = 4, \dots, 10$, $N = k^2 - k + \{2,3\}$ externally certified via CaDiCaL + \texttt{drat-trim}).
+
+  \item \textbf{Universal $N = 2k - 1$ Parity Fracture (Theorem~\ref{thm:parity}):}
+  At the first double-length threshold $N = 2k - 1$, $r_k(2k - 1)$ splits cleanly by parity:
+  for every odd $k \ge 3$, $r_k(2k - 1) = 2k - 2$ with a \emph{unique} maximizer obtained by
+  deleting the center element $k$ (\texttt{odd\_2k\_sub\_1\_lower},
+  \texttt{odd\_2k\_sub\_1\_upper\_unique}); whereas for every even $k \ge 4$,
+  $r_k(2k - 1) = 2k - 3$ (\texttt{even\_2k\_sub\_1\_exact}).
+
+  \item \textbf{$9.7\times$ Anti-Monotone Exchange Record and Stride-$29$ Exponential Amplification (Theorems~\ref{thm:exchange} and~\ref{thm:stride}):}
+  Counting $3$-AP-free subsets $I_3(X)$ is anti-monotone in the number of $3$-APs $e_3(X)$:
+  improving the classical $n = 8$ swap pair ($e = 9$ vs.\ $8$, $I_3 = 125$ vs.\ $124$, $+0.81\%$),
+  we certify a single-element swap at $n = 9$ ($5 \leftrightarrow 6$: $e = 11$ vs.\ $10$,
+  $I_3 = 227$ vs.\ $213$, $+6.57\%$, $8.1\times$ baseline) and a record $n = 12$ pair inside
+  $[1, 15]$ ($e = 23$ vs.\ $22$, $I_3 = 935$ vs.\ $867$, $+7.84\%$, $9.7\times$ baseline, with a
+  $4.5\times$ maximizer collapse from $9$ to $2$). Packing $d$ copies along any $3$-AP-free set
+  $A$ with stride~$29$ eliminates all cross-block $3$-APs (\texttt{stride29\_3APFree\_iff\_slices})
+  and amplifies the anti-monotone inversion exponentially to $935^d > 867^d$ and $9^d > 2^d$ for
+  all $d \ge 1$ (\texttt{exponential\_amplification\_all\_d}).
+\end{enumerate}
+
+\noindent\textbf{Status notice.} Preprint (not peer reviewed). Erd\H{o}s Problem~\#142 remains
+\emph{open}; this work resolves exact prime/composite structural fractures and finite exchange
+phenomena rather than asymptotic formulas for $r_k(N)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In the finite-range landscape of Erd\H{o}s Problem~\#142~\cite{Erdos1974} (determining the maximum
+size $r_k(N)$ of a $k$-AP-free subset of $\{1, \dots, N\}$), two subtle structural anomalies stand
+out:
+\begin{enumerate}
+  \item \textbf{Prime vs.\ Composite Thresholds (Anomaly~\#04):} For prime $p$, the base-$p$
+  digit-avoiding construction (deleting multiples of $p$) creates a remarkably flat plateau
+  $r_p(N) = (p-1)^2$ across $N \in [p^2 - p, p^2 - p + 3]$ (the $\sqrt{N}$ boundary), while
+  at $N = 2k - 1$ the exact value of $r_k(2k - 1)$ exhibits a sharp odd/even parity fracture
+  (\texttt{ABDY1} phenomenon). What happens for composite $k$, and does the prime-plateau
+  law fail uniformly in one direction or in \emph{both} directions?
+  \item \textbf{Anti-Monotone $3$-AP Exchange (Anomaly~\#24):} Naively, adding more $3$-AP
+  hyperedges to a ground set $X \subset \N$ of fixed cardinality should decrease the number
+  $I_3(X)$ of $3$-AP-free subsets of $X$. At $n = 8$, the single-element swap
+  $L_8 = \{1,2,3,4,6,7,8,10\}$ vs.\ $R_8 = \{1,2,3,4,6,7,8,9\}$ violates this intuition only
+  narrowly ($e_3 = 9$ vs.\ $8$, $I_3 = 125$ vs.\ $124$, $+0.81\%$). How strongly can this
+  anti-monotone inversion be amplified both at small $n$ and asymptotically?
+\end{enumerate}
+
+We resolve both anomalies in standalone, zero-Mathlib Lean~4.35.0
+(\texttt{CompositeExchange}, $17$ audited theorems) together with an independent Python,
+CaDiCaL, and \texttt{drat-trim} oracle.
+
+\section{Exact Primality Dichotomy and the \texorpdfstring{$N = 2k - 1$}{N = 2k - 1} Parity Fracture}\label{sec:prime}
+
+\begin{definition}
+For $k \ge 2$, define the modular avoidance set
+\[
+  S_k := \{ x \in \{1, 2, \dots, k(k-1)\} : k \nmid x \}.
+\]
+\end{definition}
+
+\begin{theorem}[Exact Primality Dichotomy]\label{thm:prime}
+(\id{modAvoidSet_card}, \id{prime_iff_modAvoidSet_kAPFree})
+For every integer $k \ge 2$, $|S_k| = (k - 1)^2$, and $S_k$ is $k$-AP-free if and only if $k$ is
+prime.
+\end{theorem}
+
+\begin{proof}
+Because $\{1, \dots, k(k-1)\}$ decomposes into $k - 1$ consecutive blocks of length $k$, each
+containing one multiple of $k$, we have $|S_k| = (k-1)(k-1) = (k-1)^2$.
+
+\emph{($\Rightarrow$) Prime $k$:} Suppose $a, a+d, \dots, a+(k-1)d \in S_k$ with $d \ge 1$.
+Since $a + (k-1)d \le k(k-1)$ and $a \ge 1$, we have $(k-1)d \le k(k-1) - 1 < k(k-1)$, forcing
+$1 \le d \le k - 1$. Because $k$ is prime, $\gcd(d, k) = 1$, so the $k$ residues
+$a + i d \pmod k$ ($0 \le i < k$) run through all of $\Z/k\Z$. Hence one term is divisible by
+$k$, contradicting $S_k$ avoiding multiples of $k$.
+
+\emph{($\Leftarrow$) Composite $k$:} Write $k = a \cdot b$ with $1 < a, b < k$, and set step
+$d := a$ and start $x_0 := 1$. Then for every $0 \le i \le k - 1$:
+\begin{itemize}
+  \item $1 + i \cdot a \le 1 + (k-1)a \le (k-1)k$ (since $a \le k/2$ and $k \ge 4$), and
+  \item $1 + i \cdot a \equiv 1 \pmod a$, so $a \nmid (1 + i a)$, hence $k \nmid (1 + i a)$.
+\end{itemize}
+Thus $\{1, 1 + a, \dots, 1 + (k-1)a\} \subseteq S_k$ is a nontrivial $k$-AP inside $S_k$.
+\end{proof}
+
+\begin{theorem}[Universal $N = 2k - 1$ Parity Fracture]\label{thm:parity}
+(\id{odd_2k_sub_1_lower}, \id{odd_2k_sub_1_upper_unique}, \id{even_2k_sub_1_exact})
+Let $N = 2k - 1$.
+\begin{enumerate}
+  \item \textbf{Odd $k \ge 3$:} $r_k(2k - 1) = 2k - 2$, and $A^* := \{1, \dots, 2k - 1\} \setminus \{k\}$
+  is the \emph{unique} $k$-AP-free subset of $\{1, \dots, 2k - 1\}$ of size $2k - 2$.
+  \item \textbf{Even $k \ge 4$:} $r_k(2k - 1) = 2k - 3$, attained by
+  $\{1, \dots, 2k - 1\} \setminus \{k - 1, k\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In $\{1, \dots, 2k - 1\}$, any nontrivial $k$-AP has step $d \in \{1, 2\}$ (since $d \ge 3$
+requires length at least $1 + 3(k-1) = 3k - 2 > 2k - 1$ for $k \ge 2$). The step-$1$ $k$-APs
+are $\{1,\dots,k\}, \{2,\dots,k+1\}, \dots, \{k,\dots,2k-1\}$; their common intersection is
+precisely the singleton $\{k\}$. The unique step-$2$ $k$-AP is the odd progression
+$P_{\mathrm{odd}} := \{1, 3, 5, \dots, 2k - 1\}$.
+\begin{itemize}
+  \item When $k$ is \textbf{odd}, $k \in P_{\mathrm{odd}}$! Therefore deleting the single element
+  $k$ hits \emph{every} step-$1$ $k$-AP and also hits $P_{\mathrm{odd}}$, proving
+  $r_k(2k - 1) \ge 2k - 2$. Any set of size $2k - 2$ misses a single element $m \in [1, 2k-1]$; if
+  $m < k$ then $\{k, \dots, 2k-1\}$ survives, while if $m > k$ then $\{1, \dots, k\}$ survives,
+  forcing $m = k$ uniquely.
+  \item When $k$ is \textbf{even}, $k$ is even and hence $k \notin P_{\mathrm{odd}}$. Any set of
+  size $2k - 2$ missing $m \neq k$ still contains either $\{1, \dots, k\}$ or $\{k, \dots, 2k-1\}$,
+  while missing $m = k$ leaves $P_{\mathrm{odd}}$ intact! Thus $r_k(2k - 1) \le 2k - 3$. Deleting
+  $\{k - 1, k\}$ hits every step-$1$ $k$-AP (via $k$) and hits $P_{\mathrm{odd}}$ (via the odd
+  number $k - 1$), proving $r_k(2k - 1) = 2k - 3$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Bidirectional Fracture of the Prime Plateau at \texorpdfstring{$N = k^2 - k + \{2, 3\}$}{N = k\textasciicircum 2 - k + \{2, 3\}}}
+Table~\ref{tab:composite_plateau} displays the exact values of $r_k(N)$ across $k = 4, \dots, 10$
+at $N = k^2 - k + 2$ and $N = k^2 - k + 3$. All composite lower-bound witnesses are verified
+inside the Lean~4 kernel (\id{composite_k4_N15_beats_plateau},
+\id{composite_witnesses_k6_k8}, \id{composite_witnesses_k9_k10}), while all $14$
+matching upper bounds are independently certified by CaDiCaL UNSAT + \texttt{drat-trim}
+(\texttt{s VERIFIED}) via \id{scripts/verify_composite_exchange_oracle.py}. Remarkably,
+composite $k$ breaks the prime benchmark $(k-1)^2$ in \emph{both} directions: upward at $k = 4$
+($r_4(15) = 10 > 9$) and downward with growing deficit at $k = 6, 8, 9, 10$ ($-1$ to $-4$).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact values of $r_k(N)$ at the $\sqrt{N}$ boundary $N = k^2 - k + \{2, 3\}$ for $k = 4, \dots, 10$.}
+\label{tab:composite_plateau}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & Type & $(k-1)^2$ & $r_k(k^2 - k + 2)$ & $r_k(k^2 - k + 3)$ & Shift vs.\ $(k-1)^2$ \\
+\midrule
+$4$ & Composite & $9$ & $r_4(14) = 9$ & $r_4(15) = 10$ & $+1$ (\textbf{upward break}) \\
+$5$ & Prime & $16$ & $r_5(22) = 16$ & $r_5(23) = 16$ & $0, 0$ (prime plateau) \\
+$6$ & Composite & $25$ & $r_6(32) = 24$ & $r_6(33) = 25$ & $-1, 0$ \\
+$7$ & Prime & $36$ & $r_7(44) = 36$ & $r_7(45) = 36$ & $0, 0$ (prime plateau) \\
+$8$ & Composite & $49$ & $r_8(58) = 47$ & $r_8(59) = 48$ & $-2, -1$ \\
+$9$ & Composite & $64$ & $r_9(74) = 61$ & $r_9(75) = 62$ & $-3, -2$ \\
+$10$ & Composite & $81$ & $r_{10}(92) = 77$ & $r_{10}(93) = 78$ & $-4, -3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{\texorpdfstring{$9.7\times$}{9.7x} Anti-Monotone Exchange Amplification and Stride-\texorpdfstring{$29$}{29} Tensoring}\label{sec:exchange}
+
+For a finite set $X \subset \N$, let $e_3(X)$ denote the number of nontrivial $3$-APs
+$\{x < y < z\} \subseteq X$, let $I_3(X)$ denote the total number of $3$-AP-free subsets of $X$,
+let $r_3(X)$ be the maximum size of a $3$-AP-free subset of $X$, and let $M_3(X)$ be the number
+of $3$-AP-free subsets of $X$ achieving size $r_3(X)$.
+
+\begin{theorem}[Certified Anti-Monotone Exchange Pairs]\label{thm:exchange}
+(\id{stats_baseline_n8}, \id{stats_record_swap_n9}, \id{stats_record_n12}, \id{record_beats_baseline})
+Define the three equal-cardinality pairs inside $\{1, \dots, 15\}$:
+\begin{align*}
+  L_8 &= \{1,2,3,4,6,7,8,10\}, & R_8 &= \{1,2,3,4,6,7,8,9\}, \\
+  L_9 &= \{1,2,3,4,5,7,9,11,12\}, & R_9 &= \{1,2,3,4,6,7,9,11,12\}, \\
+  L_{12} &= \{1,2,3,4,5,6,7,8,10,12,14,15\}, & R_{12} &= \{1,2,3,4,5,7,8,9,12,13,14,15\}.
+\end{align*}
+Their exact kernel-verified hypergraph statistics are given by Table~\ref{tab:exchange}. In
+particular, $(L_{12}, R_{12})$ has strictly more $3$-APs ($23 > 22$) yet strictly more
+$3$-AP-free subsets ($935 > 867$, a $+7.84\%$ excess---$9.7\times$ the baseline relative
+inversion $125/124$) and $4.5\times$ as many maximum-size $3$-AP-free subsets ($9$ vs.\ $2$).
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Exact Lean~4 kernel-verified anti-monotone $3$-AP exchange statistics.}
+\label{tab:exchange}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Pair & $|X|$ & $e_3(L), e_3(R)$ & $I_3(L), I_3(R)$ & Rel.\ excess & $r_3$ & $M_3(L), M_3(R)$ \\
+\midrule
+$(L_8, R_8)$ (baseline) & $8$ & $9 > 8$ & $125 > 124$ & $+0.81\%$ ($1.0\times$) & $5$ & $7, 4$ ($1.75\times$) \\
+$(L_9, R_9)$ ($5 \leftrightarrow 6$) & $9$ & $11 > 10$ & $227 > 213$ & $+6.57\%$ ($8.1\times$) & $6$ & $5, 2$ ($2.50\times$) \\
+$(L_{12}, R_{12})$ (\textbf{record}) & $12$ & $23 > 22$ & $935 > 867$ & $+7.84\%$ (\textbf{9.7$\times$}) & $7$ & $9, 2$ (\textbf{4.50$\times$}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Universal Stride-$29$ Separation and Exponential Amplification]\label{thm:stride}
+(\id{stride29_3APFree_iff_slices}, \id{exponential_amplification_all_d})
+Let $A \subseteq \N$ be any $3$-AP-free index set and let $B \subseteq \{1, \dots, 15\}$. Set
+$U_{29}(A, B) := \{ 29 a + b : a \in A,\, b \in B \}$.
+\begin{enumerate}
+  \item \textbf{Zero Cross-Block $3$-APs:} Every nontrivial $3$-AP inside $U_{29}(A, B)$ lies
+  entirely inside a single block $\{29 a + b : b \in B\}$. Hence $S \subseteq U_{29}(A, B)$ is
+  $3$-AP-free if and only if each slice $S_a := \{ b \in B : 29 a + b \in S \}$ is $3$-AP-free.
+  \item \textbf{Exponential Amplification:} Taking any $3$-AP-free index set $A$ of cardinality
+  $d \ge 1$ (e.g.\ a Stanley/Szekeres set), the sets $U_{29}(A, L_{12})$ and $U_{29}(A, R_{12})$
+  both have size $12 d$, while for every $d \ge 1$:
+  \[
+    e_3\bigl(U_{29}(A, L_{12})\bigr) = 23 d > 22 d = e_3\bigl(U_{29}(A, R_{12})\bigr),
+  \]
+  \begin{align*}
+    I_3\bigl(U_{29}(A, L_{12})\bigr) &= 935^d > 867^d = I_3\bigl(U_{29}(A, R_{12})\bigr), \\
+    M_3\bigl(U_{29}(A, L_{12})\bigr) &= 9^d > 2^d = M_3\bigl(U_{29}(A, R_{12})\bigr).
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose $(29 a_1 + b_1) + (29 a_3 + b_3) = 2(29 a_2 + b_2)$ with $a_i \in A$ and
+$b_i \in [1, 15]$. Rearranging gives $29(a_1 + a_3 - 2 a_2) = 2 b_2 - b_1 - b_3$. Since
+$b_i \in [1, 15]$, the right-hand side satisfies $|2 b_2 - b_1 - b_3| \le 2 \cdot 15 - 1 - 1 = 28 < 29$.
+Hence $a_1 + a_3 = 2 a_2$. Because $A$ is $3$-AP-free, this forces $a_1 = a_2 = a_3$, so the $3$-AP
+is strictly intra-block. The $3$-AP hypergraph of $U_{29}(A, B)$ is therefore the exact disjoint
+union of $d$ copies of the $3$-AP hypergraph on $B$, multiplying $I_3$ and $M_3$ and adding $e_3$.
+\end{proof}
+
+\section{Lean~4 Verification Architecture and Honest Boundaries}\label{sec:verify}
+
+The formalization \texttt{CompositeExchange} compiles cleanly in standalone, zero-Mathlib
+Lean~4.35.0 across two modules (\texttt{PrimeThreshold}, \texttt{ExchangeAmplification}) with
+zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero custom axioms.
+Among the $17$ audited theorems in \id{CompositeExchange/VerifyAxioms.lean}, $4$ depend on
+\emph{zero} axioms \texttt{[]}, $11$ depend strictly on \texttt{[propext, Quot.sound]} (zero
+\texttt{Classical.choice}), and $2$ (\id{odd_2k_sub_1_upper_unique},
+\id{even_2k_sub_1_exact}) depend strictly on
+\texttt{[propext, Classical.choice, Quot.sound]} (while all stride-$29$ theorems depend only on
+\texttt{[propext, Quot.sound]}). The package is independently verified by
+\texttt{leanchecker --fresh CompositeExchange}, Rust kernel \texttt{nanoda\_bin~0.4.19}, a live
+negative tamper test, and the Python + CaDiCaL + \texttt{drat-trim} oracle
+(\id{scripts/verify_composite_exchange_oracle.py}).
+
+\begin{itemize}
+  \item \textbf{Open problem status:} Erd\H{o}s Problem~\#142 remains \emph{open}.
+  \item \textbf{Kernel vs.\ external boundary:} The primality dichotomy (all $k \ge 2$), the
+  $N = 2k - 1$ parity fracture (all $k \ge 3$), all composite lower-bound witnesses, all three
+  anti-monotone exchange pairs, and the universal stride-$29$ exponential amplification are
+  machine-checked inside Lean~4.35.0 and \texttt{nanoda\_bin}. The $14$ upper bounds in
+  Table~\ref{tab:composite_plateau} are externally certified via CaDiCaL UNSAT +
+  \texttt{drat-trim} (\texttt{s VERIFIED}).
+  \item \textbf{AI-assistance disclosure:} AI-assisted mathematical exploration, Lean~4 proof
+  engineering, and AMS-\LaTeX{} typesetting were conducted under the direction and verification
+  oversight of the author.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Erdos1974}
+P.~Erd\H{o}s,
+\emph{Problems and results on combinatorial number theory},
+in \emph{A Survey of Combinatorial Theory}, North-Holland, Amsterdam, 1973, pp.~117--138;
+see also Erd\H{o}s Problems database, Problem~\#142.
+
+\bibitem{Dybizbanski2012}
+J.~Dybizba\'nski,
+\emph{Sequences containing no $3$-term arithmetic progressions},
+Electron.\ J.\ Combin.\ \textbf{19} (2012), no.~2, Paper~15.
+
+\bibitem{Gassner1965}
+B.~J.~Gassner,
+\emph{Equal sums of like powers and arithmetic progressions},
+Math.\ Comp.\ \textbf{19} (1965), 145--148.
+\end{thebibliography}
+
+\end{document}

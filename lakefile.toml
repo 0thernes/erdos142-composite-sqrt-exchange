@@ -1,0 +1,9 @@
+name = "composite_exchange"
+version = "1.0.0"
+defaultTargets = ["CompositeExchange"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "CompositeExchange"

@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "composite_exchange",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
