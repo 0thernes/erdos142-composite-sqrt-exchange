@@ -2,7 +2,9 @@ cff-version: 1.2.0
 message: "If you use this formalization or preprint, please cite it as below."
 type: software
 title: "The Composite sqrt(N) Threshold Fracture, Universal N = 2k - 1 Parity Splitting, and 9.7x Exponential Anti-Monotone Exchange Amplification for k-AP-Free Sets"
-version: "1.0.0"
+version: "1.0.1"
+commit: "9dfdda5490ed0730e9a545b1b144ced474ed72ad"
+doi: "10.5281/zenodo.25241429"
 date-released: "2026-12-15"
 authors:
   - family-names: "Donahue"
