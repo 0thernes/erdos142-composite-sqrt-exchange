@@ -1,22 +1,10 @@
 /-
   CompositeExchange.ExchangeAmplification
-  Record Anti-Monotone Exchange Amplification (Anomaly #24):
-    1. Exact kernel-verified counts (e, I_3, r_3, maxCount) for:
-         - Classical n = 8 baseline: L8 (e=9, I_3=125, r_3=5, 7 max) vs R8 (e=8, I_3=124, r_3=5, 4 max)
-         - NEW n = 9 single-element swap (5 <-> 6):
-             L9 = {1,2,3,4,5,7,9,11,12} (e=11, I_3=227, r_3=6, 5 max) vs
-             R9 = {1,2,3,4,6,7,9,11,12} (e=10, I_3=213, r_3=6, 2 max) -> 227/213 (+6.57%, 8.1x baseline!)
-         - NEW n = 12 record pair:
-             L12 = {1,2,3,4,5,6,7,8,10,12,14,15} (e=23, I_3=935, r_3=7, 9 max) vs
-             R12 = {1,2,3,4,5,7,8,9,12,13,14,15} (e=22, I_3=867, r_3=7, 2 max) -> 935/867 (+7.84%, 9.7x baseline, 4.5x max-collapse!)
-    2. Universal Stride-29 Zero-Cross-Block Theorem (ALL 3-AP-free index sets A and ALL B subset [1, 15]):
-         Every 3-AP inside U(A, B) = {29*a + b : a in A, b in B} lies strictly within a single block a in A!
-    3. Exact Exponential Amplification Theorem (ALL d >= 1):
-         Packing d copies along any 3-AP-free set A of size d gives exact product counts:
-           e(U(A, L12)) = 23*d > 22*d = e(U(A, R12)),
-           I_3(U(A, L12)) = 935^d > 867^d = I_3(U(A, R12)),
-           maxCount(U(A, L12)) = 9^d > 2^d = maxCount(U(A, R12))!
-  Zero Mathlib, zero Classical.choice.
+
+  Exact evaluations on six specified lists, separation at stride 29 and
+  numerical inequalities for natural exponents. The combinatorial product
+  identities are derived in the paper by the independent choice of slices.
+  Historical declaration names carry no claim of optimality or priority.
 -/
 
 namespace CompositeExchange
@@ -43,7 +31,7 @@ def isSub3APFree (_L : List Nat) (chosen : List Nat) : Bool :=
     (since L is strictly increasing, every 3-AP has a unique largest element z!). -/
 def has3APEndingAt (chosen : List Nat) (z : Nat) : Bool :=
   chosen.any fun y =>
-    2 * y > z && chosen.contains (2 * y - z) && (2 * y - z < y)
+    2 * y ≥ z && chosen.contains (2 * y - z) && (2 * y - z < y)
 
 def mergeStats (s1 s2 : Nat × Nat × Nat) : Nat × Nat × Nat :=
   let (i1, r1, m1) := s1
@@ -63,15 +51,26 @@ def stats3APGo (chosen : List Nat) (sz : Nat) : List Nat → Nat × Nat × Nat
 def stats3AP (L : List Nat) : Nat × Nat × Nat :=
   stats3APGo [] 0 L
 
+/-- Regression at the lower endpoint. The old strict test omitted 0 + 2 = 2*1. -/
+theorem zero_endpoint_counts :
+    count3APs [0, 1, 2] = 1 ∧ stats3AP [0, 1, 2] = (7, 2, 3) ∧
+    stats3AP [0, 1, 3] = (8, 3, 1) := by
+  decide
+
+/-- The excess ratio is (68/867)/(1/124). These integer tests bracket it. -/
+theorem excess_ratio_comparison :
+    972 * 867 < 100 * 68 * 124 ∧ 100 * 68 * 124 < 973 * 867 := by
+  decide
+
 /-- Baseline n = 8 anti-monotone single-element swap pair (9 <-> 10: 125 vs 124, 7 vs 4 maximizers). -/
 def L8 : List Nat := [1, 2, 3, 4, 6, 7, 8, 10]
 def R8 : List Nat := [1, 2, 3, 4, 6, 7, 8, 9]
 
-/-- NEW n = 9 single-element swap pair (5 <-> 6): 227 vs 213 (+6.57%, 8.1x baseline!). -/
+/-- n = 9 single-element swap pair (5 <-> 6): 227 vs 213 (+6.57%, 8.1x baseline!). -/
 def L9 : List Nat := [1, 2, 3, 4, 5, 7, 9, 11, 12]
 def R9 : List Nat := [1, 2, 3, 4, 6, 7, 9, 11, 12]
 
-/-- NEW n = 12 record pair: 935 vs 867 (+7.84%, 9.7x baseline; 9 vs 2 maximizers = 4.5x collapse!). -/
+/-- n = 12 pair: 935 vs 867 (+7.84%, 9.7x baseline; 9 vs 2 maximizers = 4.5x collapse!). -/
 def L12 : List Nat := [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 15]
 def R12 : List Nat := [1, 2, 3, 4, 5, 7, 8, 9, 12, 13, 14, 15]
 
@@ -82,14 +81,14 @@ theorem stats_baseline_n8 :
     stats3AP L8 = (125, 5, 7) ∧ stats3AP R8 = (124, 5, 4) := by
   decide
 
-/-- Kernel-verified exact statistics of the NEW n = 9 single-element swap pair (227 vs 213). -/
+/-- Kernel-verified exact statistics of the n = 9 single-element swap pair (227 vs 213). -/
 theorem stats_record_swap_n9 :
     L9.length = 9 ∧ R9.length = 9 ∧
     count3APs L9 = 11 ∧ count3APs R9 = 10 ∧
     stats3AP L9 = (227, 6, 5) ∧ stats3AP R9 = (213, 6, 2) := by
   decide
 
-/-- Kernel-verified exact statistics of the NEW n = 12 record pair (935 vs 867, 9 vs 2 maximizers). -/
+/-- Kernel-verified exact statistics of the n = 12 pair (935 vs 867, 9 vs 2 maximizers). -/
 theorem stats_record_n12 :
     L12.length = 12 ∧ R12.length = 12 ∧
     count3APs L12 = 23 ∧ count3APs R12 = 22 ∧
@@ -171,11 +170,8 @@ theorem stride29_3APFree_iff_slices (A B S : Nat → Prop)
     subst heq12; subst heq23
     exact hslices a1 ha1 b1 b2 b3 ⟨hb1, hx⟩ ⟨hb2, hy⟩ ⟨hb3, hz⟩ hb12 hb23 hbap
 
-/-- Exponential amplification inequalities for ALL d >= 1:
-    Packing d independent copies of (L12, R12) along any 3-AP-free index set A of size d gives:
-      - Strictly MORE 3-APs: 23*d > 22*d
-      - Exponentially MORE 3-AP-free subsets: 935^d > 867^d (beating (125/124)^d by > 9.7x in log-rate!)
-      - Exponentially MORE maximum 3-AP-free subsets: 9^d > 2^d (beating (7/4)^d!) -/
+/-- Numerical comparisons for all positive exponents. The 9.7 factor concerns
+the ratio of relative excesses at one block, not logarithmic growth rates. -/
 theorem exponential_amplification_all_d (d : Nat) (hd : d ≥ 1) :
     23 * d > 22 * d ∧ 935 ^ d > 867 ^ d ∧ 9 ^ d > 2 ^ d := by
   refine ⟨by omega, ?_, ?_⟩

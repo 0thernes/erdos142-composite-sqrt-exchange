@@ -1,8 +1,7 @@
-# Honest Verification Boundaries & Limitations — `CompositeExchange`
+# Limits of the evidence
 
-- Erdős Problem #142 remains OPEN; this work establishes exact prime/composite structural dichotomies and finite exchange phenomena rather than asymptotic formulas for r_k(N).
-- Upper bounds for the 14 composite/prime plateau values r_k(k^2 - k + {2,3}) across k = 4..10 are externally certified via CaDiCaL UNSAT + drat-trim `s VERIFIED` rather than replayed inside the Lean kernel.
-- Preprint status: not peer reviewed.
+The fourteen exact values rely on the SAT encoding, the witness check and the external proof checker. Their inclusion in a table does not establish a law for arbitrary primes. In particular {1,2,4,8,9} gives a counterexample to extending the benchmark to k=3 and N=9.
 
-## AI-Assistance Disclosure
-AI-assisted mathematical exploration, Lean 4 proof engineering, and AMS-LaTeX typesetting were performed under the direction and verification oversight of the author (Alexander Stephen Donahue). All formal theorems are independently machine-checked by Lean 4.35.0, fresh-kernel `leanchecker`, Rust kernel `nanoda_bin`, and independent non-Lean oracles.
+The counting algorithm expects strictly increasing natural-number lists. The tests concern explicit examples and do not supply a general formal equivalence between its output and every combinatorial counting definition. No claim of a global exchange record is made.
+
+This is an unrefereed, AI-assisted working correction. The historical independent-kernel receipt applies to its original inputs. The results leave Erdős problem #142 open.

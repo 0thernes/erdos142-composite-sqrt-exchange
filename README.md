@@ -1,52 +1,19 @@
-# Composite sqrt(N) Threshold Fracture & 9.7x Exchange Amplification
+# Modular avoidance, parity at 2k−1 and exchange pairs for arithmetic progressions
 
-**Author:** Alexander Stephen Donahue (`0_0@0thernes.art`) — Independent Researcher, Spokane, Washington, USA  
-**ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **Repository:** [https://github.com/0thernes/erdos142-composite-sqrt-exchange](https://github.com/0thernes/erdos142-composite-sqrt-exchange)  
-**Status:** Preprint (not peer reviewed). Erdős Problem #142 remains **OPEN**.  
-**Toolchain:** Standalone, zero-Mathlib **Lean 4.35.0** (`leanprover/lean4:v4.35.0`).  
-**Scope:** Anomalies #04 and #24 (High-Strangeness Frontier of Erdős Problem #142).
+Alexander Stephen Donahue · [ORCID](https://orcid.org/0009-0006-8168-9648) · Unrefereed working correction, 20 December 2026
 
----
+[Working paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Claims](CLAIMS.md) · [Reproduction](REPLICATION.md) · [Limits](LIMITATIONS.md) · [History](CHANGELOG.md)
 
-## 5-Second Axiom & Verification Audit
+The modular construction on [1,k(k−1)] is progression-free exactly when k is prime. This is a statement about one construction. The extremal value at 2k−1 is 2k−2 for odd k ≥ 3 and 2k−3 for even k ≥ 4.
 
-Run:
-```bash
-lake build && lake env lean -DwarningAsError=true CompositeExchange/VerifyAxioms.lean && lake env lean -DwarningAsError=true lean/Solution.lean && lake env leanchecker --fresh CompositeExchange
-```
+The exchange example compares 935 and 867 independent subsets. Its **9.7** factor compares one-block relative excesses. The ratio of logarithmic growth rates is about **9.40**. The corrected counter now includes zero endpoints. The list [0,1,2] has seven independent subsets, three of maximum size two.
 
-Verbatim `#print axioms` output (`CompositeExchange/VerifyAxioms.lean`):
-```text
-'CompositeExchange.modAvoidSet_card' depends on axioms: [propext, Quot.sound]
-'CompositeExchange.prime_modAvoidSet_kAPFree' depends on axioms: [propext, Quot.sound]
-'CompositeExchange.composite_modAvoidSet_has_kAP' depends on axioms: [propext, Quot.sound]
-'CompositeExchange.prime_iff_modAvoidSet_kAPFree' depends on axioms: [propext, Quot.sound]
-'CompositeExchange.odd_2k_sub_1_lower' depends on axioms: [propext, Quot.sound]
-'CompositeExchange.odd_2k_sub_1_upper_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CompositeExchange.even_2k_sub_1_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CompositeExchange.composite_k4_N15_beats_plateau' depends on axioms: [propext, Quot.sound]
-'CompositeExchange.composite_witnesses_k6_k8' depends on axioms: [propext, Quot.sound]
-'CompositeExchange.composite_witnesses_k9_k10' depends on axioms: [propext, Quot.sound]
-'CompositeExchange.stats_baseline_n8' does not depend on any axioms
-'CompositeExchange.stats_record_swap_n9' does not depend on any axioms
-'CompositeExchange.stats_record_n12' does not depend on any axioms
-'CompositeExchange.record_beats_baseline' does not depend on any axioms
-'CompositeExchange.stride29_no_cross_block_3AP' depends on axioms: [propext, Quot.sound]
-'CompositeExchange.stride29_3APFree_iff_slices' depends on axioms: [propext, Quot.sound]
-'CompositeExchange.exponential_amplification_all_d' depends on axioms: [propext, Quot.sound]
-```
+## Verification
 
-See `VERIFICATION_RECEIPT.txt` for verbatim multi-kernel (`lean`, `leanchecker --fresh`, `nanoda_bin` Rust kernel, and live negative tamper test) logs.
+The [library reports](CompositeExchange/VerifyAxioms.lean) cover 19 named declarations. The [comparator solution](lean/Solution.lean) has a separate [statement guide](STATEMENT_FIDELITY.md). Use the [reproduction guide](REPLICATION.md) to check the code and the manuscript. Erdős problem #142 remains open.
 
----
+## Version and attribution
 
-## Package Contents
+The [archival release 1.0.1](https://github.com/0thernes/erdos142-composite-sqrt-exchange/tree/9dfdda5490ed0730e9a545b1b144ced474ed72ad) corrected licensing. The Lake package retains version 1.0.0. The citation identifies the archived edition. For these unreleased corrections also record the exact working commit. The PDF and submission package in [dist](dist/) and the historical verification receipt belong to earlier sources.
 
-- **Lean 4.35.0 Library:** `CompositeExchange.lean` and `CompositeExchange/*.lean` (zero `sorry`, zero `native_decide`, zero custom axioms)
-- **Palomar v0.4 Targets:** `lean/Challenge.lean`, `lean/Solution.lean`, `formalization.yaml`, `comparator.json`, `STATEMENT_FIDELITY.md`
-- **White Paper:** `paper/main.tex` · Frozen PDF: `dist/Donahue_2026_composite_sqrt_exchange.pdf` · arXiv Tarball: `dist/arxiv_submission.tar.gz`
-- **Build Standard v1.2.0 Metadata:** `CLAIMS.md`, `LIMITATIONS.md`, `REPLICATION.md`, `CITATION.cff`, `LICENSE` (Apache-2.0), `LICENSE-DOCS` (CC-BY-4.0), `VERSION`, `CHANGELOG.md`, `CHECKSUMS.sha256`
-
-## Licensing
-- Lean 4 code and scripts: **Apache-2.0** (`LICENSE`), Copyright 2026 Alexander Stephen Donahue.
-- Papers and documentation: **CC-BY-4.0** (`LICENSE-DOCS`), Copyright 2026 Alexander Stephen Donahue.
+[Apache 2.0 code license](LICENSE) · [CC BY 4.0 documentation license](LICENSE-DOCS)

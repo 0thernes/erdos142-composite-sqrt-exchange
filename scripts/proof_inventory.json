@@ -1,0 +1,37 @@
+{
+  "module": "CompositeExchange",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "core": [
+    "CompositeExchange.modAvoidSet_card",
+    "CompositeExchange.prime_modAvoidSet_kAPFree",
+    "CompositeExchange.composite_modAvoidSet_has_kAP",
+    "CompositeExchange.prime_iff_modAvoidSet_kAPFree",
+    "CompositeExchange.odd_2k_sub_1_lower",
+    "CompositeExchange.odd_2k_sub_1_upper_unique",
+    "CompositeExchange.even_2k_sub_1_exact",
+    "CompositeExchange.composite_k4_N15_beats_plateau",
+    "CompositeExchange.composite_witnesses_k6_k8",
+    "CompositeExchange.composite_witnesses_k9_k10",
+    "CompositeExchange.stats_baseline_n8",
+    "CompositeExchange.stats_record_swap_n9",
+    "CompositeExchange.stats_record_n12",
+    "CompositeExchange.record_beats_baseline",
+    "CompositeExchange.stride29_no_cross_block_3AP",
+    "CompositeExchange.stride29_3APFree_iff_slices",
+    "CompositeExchange.exponential_amplification_all_d",
+    "CompositeExchange.zero_endpoint_counts",
+    "CompositeExchange.excess_ratio_comparison"
+  ],
+  "challenge": [
+    "CompositeExchangeChallenge.challenge_prime_iff_modAvoidSet_kAPFree",
+    "CompositeExchangeChallenge.challenge_even_2k_sub_1_exact",
+    "CompositeExchangeChallenge.challenge_record_n12_stats",
+    "CompositeExchangeChallenge.challenge_stride29_3APFree_iff_slices"
+  ],
+  "solutions": [
+    "CompositeExchangeSolution.challenge_prime_iff_modAvoidSet_kAPFree",
+    "CompositeExchangeSolution.challenge_even_2k_sub_1_exact",
+    "CompositeExchangeSolution.challenge_record_n12_stats",
+    "CompositeExchangeSolution.challenge_stride29_3APFree_iff_slices"
+  ]
+}

@@ -8,8 +8,8 @@
        - For every odd k >= 3, r_k(2k - 1) = 2k - 2 with UNIQUE maximizer [1, 2k-1] \ {k}.
        - For every even k >= 4, r_k(2k - 1) = 2k - 3 with explicit witness [1, 2k-1] \ {k-1, k}.
     3. Pure-kernel composite plateau refutation at k = 4: r_4(15) >= 10 > (4 - 1)^2 = 9,
-       plus kernel-certified exact witnesses across k in {4, 5, 6, 7, 8, 9, 10}.
-  Zero Mathlib, zero Classical.choice.
+       plus lower-bound witnesses at the listed composite lengths 6, 8, 9 and 10.
+  Uses Lean core. Two of the parity reports include Classical.choice.
 -/
 
 namespace CompositeExchange

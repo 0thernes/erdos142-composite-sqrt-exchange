@@ -23,16 +23,13 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Z}{\mathbb{Z}}
 
-\title[Composite $\sqrt{N}$ Threshold Fracture and $9.7\times$ Anti-Monotone Exchange Amplification]{%
-The Composite $\sqrt{N}$ Threshold Fracture, Universal $N = 2k - 1$ Parity Splitting,\\
-and $9.7\times$ Exponential Anti-Monotone Exchange Amplification for $k$-AP-Free Sets}
+\title[Modular avoidance and exchange pairs]{Modular avoidance, parity at $2k-1$\\and exchange pairs for arithmetic progressions}
 
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, Washington, USA}
-\email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 15, 2026}
+\date{Working correction, 20 December 2026}
 
 \subjclass[2020]{Primary 11B25; Secondary 05D10, 11A41, 68V20}
 \keywords{Erd\H{o}s Problem \#142, $k$-term arithmetic progressions, primality dichotomy, parity fracture, anti-monotone exchange, Lean 4 formalization}
@@ -40,70 +37,34 @@ and $9.7\times$ Exponential Anti-Monotone Exchange Amplification for $k$-AP-Free
 \begin{document}
 
 \begin{abstract}
-We resolve Anomalies~\#04 and~\#24 of the High-Strangeness Frontier of Erd\H{o}s Problem~\#142 in
-a standalone, zero-Mathlib Lean~4.35.0 formalization (\texttt{CompositeExchange}), establishing
-two exact arithmetic dichotomies for $r_k(N)$ and a new exponential anti-monotone exchange record
-for $3$-AP-free subset counts $I_3(X)$:
-\begin{enumerate}
-  \item \textbf{Exact Primality Dichotomy at the $\sqrt{N}$ Threshold (Theorem~\ref{thm:prime}):}
-  For \emph{every} integer $k \ge 2$, the canonical modular avoidance set
-  $S_k := \{ x \in [1, k(k-1)] : k \nmid x \}$ of exact cardinality $(k-1)^2$ is $k$-AP-free
-  if and only if $k$ is prime (\texttt{prime\_iff\_modAvoidSet\_kAPFree}). For composite $k$,
-  factoring $k = a \cdot b$ ($1 < a, b < k$) produces an explicit $k$-AP inside $S_k$, fracturing
-  the prime plateau $r_p(p^2 - p + \{2, 3\}) = (p-1)^2$ both \emph{upward} at $k = 4$
-  ($r_4(15) = 10 > 9 = (4-1)^2$) and \emph{downward} at $k \in \{6, 8, 9, 10\}$
-  ($r_6(32)=24$, $r_8(58)=47$, $r_9(74)=61$, $r_{10}(92)=77$; all $14$ exact values at
-  $k = 4, \dots, 10$, $N = k^2 - k + \{2,3\}$ externally certified via CaDiCaL + \texttt{drat-trim}).
-
-  \item \textbf{Universal $N = 2k - 1$ Parity Fracture (Theorem~\ref{thm:parity}):}
-  At the first double-length threshold $N = 2k - 1$, $r_k(2k - 1)$ splits cleanly by parity:
-  for every odd $k \ge 3$, $r_k(2k - 1) = 2k - 2$ with a \emph{unique} maximizer obtained by
-  deleting the center element $k$ (\texttt{odd\_2k\_sub\_1\_lower},
-  \texttt{odd\_2k\_sub\_1\_upper\_unique}); whereas for every even $k \ge 4$,
-  $r_k(2k - 1) = 2k - 3$ (\texttt{even\_2k\_sub\_1\_exact}).
-
-  \item \textbf{$9.7\times$ Anti-Monotone Exchange Record and Stride-$29$ Exponential Amplification (Theorems~\ref{thm:exchange} and~\ref{thm:stride}):}
-  Counting $3$-AP-free subsets $I_3(X)$ is anti-monotone in the number of $3$-APs $e_3(X)$:
-  improving the classical $n = 8$ swap pair ($e = 9$ vs.\ $8$, $I_3 = 125$ vs.\ $124$, $+0.81\%$),
-  we certify a single-element swap at $n = 9$ ($5 \leftrightarrow 6$: $e = 11$ vs.\ $10$,
-  $I_3 = 227$ vs.\ $213$, $+6.57\%$, $8.1\times$ baseline) and a record $n = 12$ pair inside
-  $[1, 15]$ ($e = 23$ vs.\ $22$, $I_3 = 935$ vs.\ $867$, $+7.84\%$, $9.7\times$ baseline, with a
-  $4.5\times$ maximizer collapse from $9$ to $2$). Packing $d$ copies along any $3$-AP-free set
-  $A$ with stride~$29$ eliminates all cross-block $3$-APs (\texttt{stride29\_3APFree\_iff\_slices})
-  and amplifies the anti-monotone inversion exponentially to $935^d > 867^d$ and $9^d > 2^d$ for
-  all $d \ge 1$ (\texttt{exponential\_amplification\_all\_d}).
-\end{enumerate}
-
-\noindent\textbf{Status notice.} Preprint (not peer reviewed). Erd\H{o}s Problem~\#142 remains
-\emph{open}; this work resolves exact prime/composite structural fractures and finite exchange
-phenomena rather than asymptotic formulas for $r_k(N)$.
+Deleting the multiples of $k$ from $[1,k(k-1)]$ gives a $k$-term
+progression-free set exactly when $k$ is prime. At length $2k-1$ the
+extremal size is $2k-2$ for odd $k\ge3$ and $2k-3$ for even $k\ge4$.
+We also compare three pairs of sets of equal size. In one pair the
+set with more progressions has $935$ progression-free subsets against
+$867$ in the other set. A stride-$29$ construction multiplies these
+counts across independent blocks. We distinguish formal statements,
+a counting argument and a separate computation of fourteen finite
+values. This unrefereed study leaves Erd\H{o}s Problem~\#142 open.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}\label{sec:intro}
 
-In the finite-range landscape of Erd\H{o}s Problem~\#142~\cite{Erdos1974} (determining the maximum
-size $r_k(N)$ of a $k$-AP-free subset of $\{1, \dots, N\}$), two subtle structural anomalies stand
-out:
-\begin{enumerate}
-  \item \textbf{Prime vs.\ Composite Thresholds (Anomaly~\#04):} For prime $p$, the base-$p$
-  digit-avoiding construction (deleting multiples of $p$) creates a remarkably flat plateau
-  $r_p(N) = (p-1)^2$ across $N \in [p^2 - p, p^2 - p + 3]$ (the $\sqrt{N}$ boundary), while
-  at $N = 2k - 1$ the exact value of $r_k(2k - 1)$ exhibits a sharp odd/even parity fracture
-  (\texttt{ABDY1} phenomenon). What happens for composite $k$, and does the prime-plateau
-  law fail uniformly in one direction or in \emph{both} directions?
-  \item \textbf{Anti-Monotone $3$-AP Exchange (Anomaly~\#24):} Naively, adding more $3$-AP
-  hyperedges to a ground set $X \subset \N$ of fixed cardinality should decrease the number
-  $I_3(X)$ of $3$-AP-free subsets of $X$. At $n = 8$, the single-element swap
-  $L_8 = \{1,2,3,4,6,7,8,10\}$ vs.\ $R_8 = \{1,2,3,4,6,7,8,9\}$ violates this intuition only
-  narrowly ($e_3 = 9$ vs.\ $8$, $I_3 = 125$ vs.\ $124$, $+0.81\%$). How strongly can this
-  anti-monotone inversion be amplified both at small $n$ and asymptotically?
-\end{enumerate}
+Let $r_k(N)$ denote the maximum size of a subset of $[1,N]$ with no
+$k$-term arithmetic progression of positive common difference. The
+finite comparisons here concern Erd\H{o}s Problem~\#142~\cite{Erdos1974}.
+The primality criterion for one specified set does not determine the
+extremum on a longer interval. For example, at $k=3$ the set
+$\{1,2,4,8,9\}$ is progression-free and has size $5>(3-1)^2$.
+In particular the comparison at $N=k^2-k+3$ in
+Table~\ref{tab:composite_plateau} cannot be extended to all primes.
 
-We resolve both anomalies in standalone, zero-Mathlib Lean~4.35.0
-(\texttt{CompositeExchange}, $17$ audited theorems) together with an independent Python,
-CaDiCaL, and \texttt{drat-trim} oracle.
+The second question compares the progression-free subsets of two
+different ground sets. For a fixed ground set, adding forbidden edges
+can only decrease the number of admissible subsets. Between different
+ground sets the number of edges alone does not order those counts.
 
 \section{Exact Primality Dichotomy and the \texorpdfstring{$N = 2k - 1$}{N = 2k - 1} Parity Fracture}\label{sec:prime}
 
@@ -124,13 +85,13 @@ prime.
 Because $\{1, \dots, k(k-1)\}$ decomposes into $k - 1$ consecutive blocks of length $k$, each
 containing one multiple of $k$, we have $|S_k| = (k-1)(k-1) = (k-1)^2$.
 
-\emph{($\Rightarrow$) Prime $k$:} Suppose $a, a+d, \dots, a+(k-1)d \in S_k$ with $d \ge 1$.
+\emph{Prime $k$:} Suppose $a, a+d, \dots, a+(k-1)d \in S_k$ with $d \ge 1$.
 Since $a + (k-1)d \le k(k-1)$ and $a \ge 1$, we have $(k-1)d \le k(k-1) - 1 < k(k-1)$, forcing
 $1 \le d \le k - 1$. Because $k$ is prime, $\gcd(d, k) = 1$, so the $k$ residues
 $a + i d \pmod k$ ($0 \le i < k$) run through all of $\Z/k\Z$. Hence one term is divisible by
 $k$, contradicting $S_k$ avoiding multiples of $k$.
 
-\emph{($\Leftarrow$) Composite $k$:} Write $k = a \cdot b$ with $1 < a, b < k$, and set step
+\emph{Composite $k$:} Write $k = a \cdot b$ with $1 < a, b < k$, and set step
 $d := a$ and start $x_0 := 1$. Then for every $0 \le i \le k - 1$:
 \begin{itemize}
   \item $1 + i \cdot a \le 1 + (k-1)a \le (k-1)k$ (since $a \le k/2$ and $k \ge 4$), and
@@ -171,14 +132,18 @@ $P_{\mathrm{odd}} := \{1, 3, 5, \dots, 2k - 1\}$.
 \end{proof}
 
 \subsection{Bidirectional Fracture of the Prime Plateau at \texorpdfstring{$N = k^2 - k + \{2, 3\}$}{N = k\textasciicircum 2 - k + \{2, 3\}}}
-Table~\ref{tab:composite_plateau} displays the exact values of $r_k(N)$ across $k = 4, \dots, 10$
-at $N = k^2 - k + 2$ and $N = k^2 - k + 3$. All composite lower-bound witnesses are verified
-inside the Lean~4 kernel (\id{composite_k4_N15_beats_plateau},
-\id{composite_witnesses_k6_k8}, \id{composite_witnesses_k9_k10}), while all $14$
-matching upper bounds are independently certified by CaDiCaL UNSAT + \texttt{drat-trim}
-(\texttt{s VERIFIED}) via \id{scripts/verify_composite_exchange_oracle.py}. Remarkably,
-composite $k$ breaks the prime benchmark $(k-1)^2$ in \emph{both} directions: upward at $k = 4$
-($r_4(15) = 10 > 9$) and downward with growing deficit at $k = 6, 8, 9, 10$ ($-1$ to $-4$).
+The fourteen entries in Table~\ref{tab:composite_plateau} are
+computer-assisted. The independent replay tests a witness of the
+specified size and a refutation for the next size. The SAT instance
+uses a Boolean variable for membership at each position, a negative
+clause for each progression and a sequential counter limiting the
+number of omissions. The counter variables propagate each attained
+lower bound on prefix omissions and forbid the next omission once
+the limit is reached. Conversely, assigning each variable its actual
+prefix-threshold truth value extends every feasible set.
+The Lean file \id{PrimeThreshold.lean} supplies lower witnesses for
+$(4,15)$ and both columns for $k=6,8,9,10$. The upper checks use
+CaDiCaL and \texttt{drat-trim} externally.
 
 \begin{table}[htbp]
 \centering
@@ -188,7 +153,7 @@ composite $k$ breaks the prime benchmark $(k-1)^2$ in \emph{both} directions: up
 \toprule
 $k$ & Type & $(k-1)^2$ & $r_k(k^2 - k + 2)$ & $r_k(k^2 - k + 3)$ & Shift vs.\ $(k-1)^2$ \\
 \midrule
-$4$ & Composite & $9$ & $r_4(14) = 9$ & $r_4(15) = 10$ & $+1$ (\textbf{upward break}) \\
+$4$ & Composite & $9$ & $r_4(14) = 9$ & $r_4(15) = 10$ & $0,+1$ \\
 $5$ & Prime & $16$ & $r_5(22) = 16$ & $r_5(23) = 16$ & $0, 0$ (prime plateau) \\
 $6$ & Composite & $25$ & $r_6(32) = 24$ & $r_6(33) = 25$ & $-1, 0$ \\
 $7$ & Prime & $36$ & $r_7(44) = 36$ & $r_7(45) = 36$ & $0, 0$ (prime plateau) \\
@@ -199,7 +164,7 @@ $10$ & Composite & $81$ & $r_{10}(92) = 77$ & $r_{10}(93) = 78$ & $-4, -3$ \\
 \end{tabular}
 \end{table}
 
-\section{\texorpdfstring{$9.7\times$}{9.7x} Anti-Monotone Exchange Amplification and Stride-\texorpdfstring{$29$}{29} Tensoring}\label{sec:exchange}
+\section{Exchange examples and independent blocks}\label{sec:exchange}
 
 For a finite set $X \subset \N$, let $e_3(X)$ denote the number of nontrivial $3$-APs
 $\{x < y < z\} \subseteq X$, let $I_3(X)$ denote the total number of $3$-AP-free subsets of $X$,
@@ -214,17 +179,17 @@ Define the three equal-cardinality pairs inside $\{1, \dots, 15\}$:
   L_9 &= \{1,2,3,4,5,7,9,11,12\}, & R_9 &= \{1,2,3,4,6,7,9,11,12\}, \\
   L_{12} &= \{1,2,3,4,5,6,7,8,10,12,14,15\}, & R_{12} &= \{1,2,3,4,5,7,8,9,12,13,14,15\}.
 \end{align*}
-Their exact kernel-verified hypergraph statistics are given by Table~\ref{tab:exchange}. In
-particular, $(L_{12}, R_{12})$ has strictly more $3$-APs ($23 > 22$) yet strictly more
-$3$-AP-free subsets ($935 > 867$, a $+7.84\%$ excess---$9.7\times$ the baseline relative
-inversion $125/124$) and $4.5\times$ as many maximum-size $3$-AP-free subsets ($9$ vs.\ $2$).
+Table~\ref{tab:exchange} gives the statistics for these six lists.
+In particular the first set in the last pair has more edges ($23>22$)
+and more progression-free subsets ($935>867$), including nine of
+maximum size compared with two in the second set.
 \end{theorem}
 
 \begin{table}[htbp]
 \centering
 \small
 \setlength{\tabcolsep}{4.5pt}
-\caption{Exact Lean~4 kernel-verified anti-monotone $3$-AP exchange statistics.}
+\caption{Computed statistics for the three exchange pairs.}
 \label{tab:exchange}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
@@ -232,10 +197,23 @@ Pair & $|X|$ & $e_3(L), e_3(R)$ & $I_3(L), I_3(R)$ & Rel.\ excess & $r_3$ & $M_3
 \midrule
 $(L_8, R_8)$ (baseline) & $8$ & $9 > 8$ & $125 > 124$ & $+0.81\%$ ($1.0\times$) & $5$ & $7, 4$ ($1.75\times$) \\
 $(L_9, R_9)$ ($5 \leftrightarrow 6$) & $9$ & $11 > 10$ & $227 > 213$ & $+6.57\%$ ($8.1\times$) & $6$ & $5, 2$ ($2.50\times$) \\
-$(L_{12}, R_{12})$ (\textbf{record}) & $12$ & $23 > 22$ & $935 > 867$ & $+7.84\%$ (\textbf{9.7$\times$}) & $7$ & $9, 2$ (\textbf{4.50$\times$}) \\
+$(L_{12}, R_{12})$ & $12$ & $23 > 22$ & $935 > 867$ & $+7.84\%$ (\textbf{9.7$\times$}) & $7$ & $9, 2$ (\textbf{4.50$\times$}) \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{remark}
+The factor $9.7$ compares single-block \emph{relative excesses}.
+The exact comparison and the corresponding ratio of logarithmic rates are
+\[
+\frac{935/867-1}{125/124-1}=\frac{68\cdot124}{867}
+ \approx9.72549,\qquad
+\frac{\ln(935/867)}{\ln(125/124)}\approx9.40064.
+\]
+The integer bracket $(9.72,9.73)$ for the first quotient is checked by
+\id{excess_ratio_comparison}. The logarithmic approximation is illustrative.
+No optimality or priority among all exchange pairs is asserted.
+\end{remark}
 
 \begin{theorem}[Universal Stride-$29$ Separation and Exponential Amplification]\label{thm:stride}
 (\id{stride29_3APFree_iff_slices}, \id{exponential_amplification_all_d})
@@ -263,37 +241,30 @@ Suppose $(29 a_1 + b_1) + (29 a_3 + b_3) = 2(29 a_2 + b_2)$ with $a_i \in A$ and
 $b_i \in [1, 15]$. Rearranging gives $29(a_1 + a_3 - 2 a_2) = 2 b_2 - b_1 - b_3$. Since
 $b_i \in [1, 15]$, the right-hand side satisfies $|2 b_2 - b_1 - b_3| \le 2 \cdot 15 - 1 - 1 = 28 < 29$.
 Hence $a_1 + a_3 = 2 a_2$. Because $A$ is $3$-AP-free, this forces $a_1 = a_2 = a_3$, so the $3$-AP
-is strictly intra-block. The $3$-AP hypergraph of $U_{29}(A, B)$ is therefore the exact disjoint
-union of $d$ copies of the $3$-AP hypergraph on $B$, multiplying $I_3$ and $M_3$ and adding $e_3$.
+is strictly intra-block. Each element has a unique block representation,
+since distinct block starts differ by at least $29$ and the offsets span
+only $14$. Restriction to the blocks gives a bijection between independent
+subsets and tuples of independent slices, with inverse given by union.
+A tuple has maximum total size exactly when every slice is maximum,
+since any deficient slice can be replaced without changing the rest.
+Thus $I_3$ and $M_3$ multiply and $e_3$ adds over the blocks.
 \end{proof}
 
-\section{Lean~4 Verification Architecture and Honest Boundaries}\label{sec:verify}
+\section{Scope and reproduction}\label{sec:verify}
+The Lean~4.35.0 library proves the modular and parity statements,
+evaluates the counting functions on the six lists, and establishes the
+slice criterion and the three numerical inequalities for $d\ge1$.
+The product identities follow by the preceding counting argument.
+The independent bitmask computation enumerates all subsets of each
+sample list. The corrected function also handles zero as an endpoint.
+For example, on $[0,1,2]$ it returns seven independent subsets with
+three of maximum size two (\id{zero_endpoint_counts}).
 
-The formalization \texttt{CompositeExchange} compiles cleanly in standalone, zero-Mathlib
-Lean~4.35.0 across two modules (\texttt{PrimeThreshold}, \texttt{ExchangeAmplification}) with
-zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero custom axioms.
-Among the $17$ audited theorems in \id{CompositeExchange/VerifyAxioms.lean}, $4$ depend on
-\emph{zero} axioms \texttt{[]}, $11$ depend strictly on \texttt{[propext, Quot.sound]} (zero
-\texttt{Classical.choice}), and $2$ (\id{odd_2k_sub_1_upper_unique},
-\id{even_2k_sub_1_exact}) depend strictly on
-\texttt{[propext, Classical.choice, Quot.sound]} (while all stride-$29$ theorems depend only on
-\texttt{[propext, Quot.sound]}). The package is independently verified by
-\texttt{leanchecker --fresh CompositeExchange}, Rust kernel \texttt{nanoda\_bin~0.4.19}, a live
-negative tamper test, and the Python + CaDiCaL + \texttt{drat-trim} oracle
-(\id{scripts/verify_composite_exchange_oracle.py}).
-
-\begin{itemize}
-  \item \textbf{Open problem status:} Erd\H{o}s Problem~\#142 remains \emph{open}.
-  \item \textbf{Kernel vs.\ external boundary:} The primality dichotomy (all $k \ge 2$), the
-  $N = 2k - 1$ parity fracture (all $k \ge 3$), all composite lower-bound witnesses, all three
-  anti-monotone exchange pairs, and the universal stride-$29$ exponential amplification are
-  machine-checked inside Lean~4.35.0 and \texttt{nanoda\_bin}. The $14$ upper bounds in
-  Table~\ref{tab:composite_plateau} are externally certified via CaDiCaL UNSAT +
-  \texttt{drat-trim} (\texttt{s VERIFIED}).
-  \item \textbf{AI-assistance disclosure:} AI-assisted mathematical exploration, Lean~4 proof
-  engineering, and AMS-\LaTeX{} typesetting were conducted under the direction and verification
-  oversight of the author.
-\end{itemize}
+The full replay in \id{scripts/verify_composite_exchange_oracle.py}
+requires both external tools. The optional \texttt{--core-only} run
+excludes the fourteen table entries. The archived kernel receipts apply
+to their original files. This working correction was prepared with AI
+assistance under the author's direction.
 
 \begin{thebibliography}{9}
 \bibitem{Erdos1974}
@@ -302,15 +273,6 @@ P.~Erd\H{o}s,
 in \emph{A Survey of Combinatorial Theory}, North-Holland, Amsterdam, 1973, pp.~117--138;
 see also Erd\H{o}s Problems database, Problem~\#142.
 
-\bibitem{Dybizbanski2012}
-J.~Dybizba\'nski,
-\emph{Sequences containing no $3$-term arithmetic progressions},
-Electron.\ J.\ Combin.\ \textbf{19} (2012), no.~2, Paper~15.
-
-\bibitem{Gassner1965}
-B.~J.~Gassner,
-\emph{Equal sums of like powers and arithmetic progressions},
-Math.\ Comp.\ \textbf{19} (1965), 145--148.
 \end{thebibliography}
 
 \end{document}

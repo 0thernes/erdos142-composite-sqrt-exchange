@@ -22,3 +22,6 @@ import CompositeExchange
 #print axioms CompositeExchange.stride29_no_cross_block_3AP
 #print axioms CompositeExchange.stride29_3APFree_iff_slices
 #print axioms CompositeExchange.exponential_amplification_all_d
+
+#print axioms CompositeExchange.zero_endpoint_counts
+#print axioms CompositeExchange.excess_ratio_comparison

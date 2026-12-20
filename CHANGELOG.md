@@ -1,5 +1,15 @@
 # Changelog
 
+### Verification update · 20 December 2026
+
+Check the quantified challenge types and reject unexpected dependencies in continuous integration. Keep the last archived release identifiable.
+
+## Working correction · 20 December 2026
+
+- Corrected the zero-endpoint case in the Lean counting code and added two checked regressions.
+- Distinguished relative excess from log-rate ratios and placed the product proof in the paper.
+- Added a core CI replay and required checked SAT and DRAT results in the full mode.
+
 ## [1.0.1] - 2026-12-15
 
 The release aligned the license text with the standard Apache 2.0 license.
